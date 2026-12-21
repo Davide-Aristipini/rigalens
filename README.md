@@ -6,6 +6,12 @@
 <p align="center"><strong>Smarter code reviews. Safer software.</strong></p>
 
 <p align="center">
+  <a href="https://github.com/Davide-Aristipini/rigalens/actions/workflows/ci.yml"><img alt="Application and containers" src="https://github.com/Davide-Aristipini/rigalens/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Davide-Aristipini/rigalens/actions/workflows/secrets.yml"><img alt="Privacy checks" src="https://github.com/Davide-Aristipini/rigalens/actions/workflows/secrets.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Davide-Aristipini/rigalens/actions/workflows/pages.yml"><img alt="Website deployment" src="https://github.com/Davide-Aristipini/rigalens/actions/workflows/pages.yml/badge.svg?branch=main"></a>
+</p>
+
+<p align="center">
   <a href="https://davide-aristipini.github.io/rigalens/">Website</a> ·
   <a href="https://davide-aristipini.github.io/rigalens/app/#/workspace?lang=en">Try the sandbox</a> ·
   <a href="https://davide-aristipini.github.io/rigalens/guides/">Guides</a> ·

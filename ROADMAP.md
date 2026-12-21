@@ -19,5 +19,5 @@ These are priorities for the beta. The list records open work and carries no rel
 
 - Expand the bilingual guides based on recurring questions from users.
 - Review licensing and source distribution obligations again before distributing any native image or model artifact.
-- Confirm a private vulnerability reporting route and document the support scope.
+- Recheck the [private vulnerability reporting route](SECURITY.md) and document the support scope.
 - Record reproducible test results, remaining limitations and deployment boundaries for the exact build under review.

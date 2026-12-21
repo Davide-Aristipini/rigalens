@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/Davide-Aristipini/rigalens/security/advisories/new
+    about: Use the private channel for sensitive issues. Never include a real credential.
+  - name: Installation and usage guides
+    url: https://davide-aristipini.github.io/rigalens/guides/
+    about: Follow the Docker setup, try your first review or troubleshoot a local model.

@@ -218,6 +218,11 @@ function audit({ live, base, root }) {
     assets(doc);
     anchors(doc, page);
     if (!page) return;
+    const policy = attr(one('meta[http-equiv="Content-Security-Policy" i]', 'content security policy'), 'content');
+    const allowed = policy.split(';').map(d => d.trim()).find(d => d.startsWith('connect-src '))?.split(/\s+/).slice(1) ?? [];
+    const discovery = new Set(['/robots.txt', 'robots.txt', 'sitemap.xml'].map(name => new URL(name, base).href));
+    check(allowed.length === discovery.size && [...discovery].every(url => allowed.includes(url)),
+      'Expected connections restricted to same-origin robots and sitemap files');
     check(doc.documentElement.lang === page.lang, 'Incorrect document language');
     const headings = all(doc.body, 'h1');
     check(headings.length === 1 && clean(headings[0].textContent) &&

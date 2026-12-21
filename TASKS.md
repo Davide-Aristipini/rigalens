@@ -14,11 +14,13 @@ Working version: `1.0.0-beta.1`. Source and project pages are maintained separat
 - [x] Build the RigaLens website with localized URLs, installation, usage, tutorials, worked examples and a privacy guide.
 - [x] Verify all 26 content pages, sitemap and language pairs, static sandbox isolation and navigation with JavaScript disabled.
 - [x] Document the [source license and third-party notices](docs/licensing.md).
+- [x] Enable GitHub private vulnerability reporting and route security issues to the [private form](SECURITY.md).
+- [x] Publish the project website and verify the sitemap, language links, static-only demo and guide URLs over HTTPS.
 
 ## Before any release
 
 - [ ] Recheck distribution rights if bundling images, binaries or trained models.
 - [ ] With explicit consent, evaluate WebLLM inference, GPU memory pressure, interrupted transfers and cache reuse on supported devices.
 - [ ] Validate provider compatibility on target installations. Existing automated tests use simulated responses. Do not put keys in CI.
-- [ ] Review the security reporting process and any changes to Actions permissions.
+- [ ] Recheck reporting and Actions permissions before a tagged release.
 - [ ] Run the full release checks on the final revision and obtain separate approval for a release.

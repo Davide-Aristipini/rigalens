@@ -4,7 +4,7 @@ This policy covers the development tree, including the static application, local
 
 ## Report a vulnerability privately
 
-Keep suspected vulnerabilities, leaked data and security fixes out of ordinary issues and pull requests. If the repository offers **Report a vulnerability** under **Security**, use that private form. Otherwise, use an existing, verified private channel with a maintainer. If neither is available, withhold sensitive details until a private channel is confirmed.
+Use [GitHub private vulnerability reporting](https://github.com/Davide-Aristipini/rigalens/security/advisories/new) or select **Security → Report a vulnerability** in this repository. Sign in to GitHub first. Keep suspected vulnerabilities, leaked data and security fixes out of ordinary issues and pull requests. If you cannot reach the private form, withhold sensitive details until a private channel is confirmed.
 
 Include only what is needed to reproduce the problem:
 

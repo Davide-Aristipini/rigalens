@@ -3,7 +3,11 @@ import { badge, breadcrumb, code, context, examplesList, footer, guidesList, hea
 import { home } from './home.mjs';
 import { esc, metadata } from './seo.mjs';
 
-function frame({publicPath,fonts}, lang, head, body) {
+function frame({base,publicPath,fonts}, lang, head, body) {
+  // Browser-based crawlers can inspect discovery metadata without opening
+  // connections to model providers, APIs or third-party analytics.
+  const discovery = [...new Set(['/robots.txt','robots.txt','sitemap.xml']
+    .map(path => new URL(path,base).href))].join(' ');
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -11,7 +15,7 @@ function frame({publicPath,fonts}, lang, head, body) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src ${esc(discovery)}; base-uri 'none'; form-action 'none'; object-src 'none'">
   ${head}
   <link rel="icon" href="${publicPath}app/mark.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="${fonts.inter}" as="font" type="font/woff2" crossorigin>

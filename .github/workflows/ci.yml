@@ -3,6 +3,7 @@ name: Application and containers
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
