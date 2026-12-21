@@ -1,0 +1,10 @@
+# Only application modules and the runtime dependency list belong in this context.
+**
+!requirements.txt
+!requirements.lock
+!runtime_files.py
+!app/**/*.py
+**/.*
+**/__pycache__
+**/[sS]ecret*
+**/[cC]redential*

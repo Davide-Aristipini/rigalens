@@ -1,0 +1,28 @@
+name: Documentation correction
+description: Flag an unclear step, broken link or outdated reference.
+title: "[Docs] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cite public references only. Remove account details, keys, private paths and URL parameters.
+        If you found an exposed secret or vulnerability, follow `SECURITY.md` instead.
+  - type: input
+    id: location
+    attributes:
+      label: Page and section
+      placeholder: "docs/providers.md — Local model servers"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing or incorrect?
+      description: Identify the step or statement and explain how it affected you.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+      description: If available, include revised wording or a public link to the relevant official documentation.

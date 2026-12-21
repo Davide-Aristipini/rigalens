@@ -1,0 +1,70 @@
+<section class="wrap work-page">
+  <header class="page-head">
+    <div>
+      <h1>Dashboard</h1>
+      <p>
+        @switch (s.mode()) {
+          @case ('demo') { {{s.t('Demo · All counts come from the three prepared examples.', 'Demo · I conteggi si riferiscono ai tre esempi predefiniti.')}} }
+          @case ('browser') { {{s.t('Browser AI · Reviews from this tab.', 'IA nel browser · Revisioni in questa scheda.')}} }
+          @case ('local') { {{s.historyEnabled() ? s.t('Local · This session and saved reports.', 'Locale · Sessione e report salvati.') : s.t('Local · Reports from this tab.', 'Locale · Report in questa scheda.')}} }
+        }
+      </p>
+    </div>
+    <cs-mode-switch />
+  </header>
+  @if (s.error()) { <p class="notice" role="alert">{{s.error()}}</p> }
+  <div class="summary panel">
+    <div><span>{{s.t('Reports','Report')}}</span><strong>{{s.reports().length}}</strong></div>
+    <div><span>{{s.t('Suggestions','Suggerimenti')}}</span><strong>{{changes()}}</strong></div>
+    <div><span>{{s.t('Languages','Linguaggi')}}</span><strong>{{languages().length}}</strong></div>
+    <a class="button primary" routerLink="/workspace">{{s.t('Open workspace','Apri area di lavoro')}}<cs-icon name="arrow-right" [size]="16"/></a>
+  </div>
+  <div class="grid">
+    <section class="panel activity">
+      <div class="top">
+        <h2 class="section-title"><cs-icon name="file-text"/>{{s.mode() === 'demo' ? s.t('Sample reports','Report di esempio') : s.t('Latest reports','Report recenti')}}</h2>
+        <a class="text-link" routerLink="/reports">{{s.t('View all','Vedi tutti')}}<cs-icon name="arrow-right" [size]="15"/></a>
+      </div>
+      @for (report of s.reports().slice(0, 5); track report.id) {
+        <a class="row" routerLink="/reports" (click)="s.selectReport(report)">
+          <div class="row-icon"><cs-icon name="code-xml"/></div>
+          <div class="entry">
+            <strong>{{report.language}} · {{task(s,report.task)}}</strong>
+            <span>{{report.provider === 'demo' ? report.model : provider(s,report.provider) + ' · ' + date(report.created_at, s.locale())}}</span>
+          </div>
+          <span class="change-count">{{s.t('Suggestions','Suggerimenti')}}: {{report.suggestions.length}}</span>
+          <cs-icon name="chevron-right" [size]="16"/>
+        </a>
+      } @empty {
+        <div class="empty">
+          <cs-icon name="file-text" [size]="26"/>
+          <h3>{{s.t('No reports in this mode','Nessun report in questa modalità')}}</h3>
+          <p>{{s.t('Run a review or switch to Demo for sample reports.', 'Avvia una revisione o passa alla demo per i report di esempio.')}}</p>
+        </div>
+      }
+    </section>
+    <aside class="panel">
+      <h2 class="section-title"><cs-icon name="lock"/>{{s.t('Review privacy','Privacy delle revisioni')}}</h2>
+      @switch (s.mode()) {
+        @case ('demo') {
+          <p>{{s.t('Examples and prepared results run offline after the page loads. No source code or model request leaves this tab.',
+            'Dopo il caricamento gli esempi e i risultati predefiniti funzionano offline. La scheda non invia codice o richieste ai modelli.')}}</p>
+        }
+        @case ('browser') {
+          <p>{{s.t('WebLLM processes your snippet here. You choose whether to download the model. The browser can cache model files.',
+            'WebLLM elabora qui il codice. Scegli tu se scaricare il modello. Il browser può conservare i file nella cache.')}}</p>
+          <p class="tech">{{s.gpu.status()}}</p>
+        }
+        @case ('local') {
+          <p>{{s.t('Selected provider','Fornitore selezionato')}}: <strong>{{provider(s,s.provider())}}</strong>.</p>
+          <p>{{s.cloud() ? s.t('Requests send code and your temporary key through the local server. Account charges may apply.',
+            'Le richieste inviano codice e chiave temporanea attraverso il server locale. Sono possibili addebiti sul tuo account.')
+            : s.t('Your local server connects to the configured endpoint. Check its forwarding and retention settings.',
+            'Il servizio locale si collega all’endpoint configurato. Verifica le impostazioni di inoltro e conservazione.')}}</p>
+          @if (s.historyEnabled()) { <strong>{{s.t('Disk history is enabled.', 'Storico su disco attivo.')}}</strong> }
+        }
+      }
+      <a routerLink="/settings" class="text-link">{{s.t('Review settings','Impostazioni revisione')}}<cs-icon name="arrow-right" [size]="15"/></a>
+    </aside>
+  </div>
+</section>

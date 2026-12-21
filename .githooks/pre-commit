@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+# Git starts pre-commit in the worktree root and can set a temporary index.
+for interpreter in python python3; do
+    if command -v "$interpreter" >/dev/null 2>&1; then
+        exec "$interpreter" -E -S -B tools/scan_staged.py
+    fi
+done
+echo 'Privacy check blocked: Python 3.13 is required.' >&2
+exit 1

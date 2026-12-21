@@ -1,0 +1,33 @@
+name: Feature request
+description: Explain a user need and how to tell when it is met.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fictional examples. Leave out keys, private code, internal URLs and personal information.
+        Follow `SECURITY.md` for vulnerabilities or exposed credentials.
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe who encounters the problem, which mode they use and where the current workflow falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a successful result look like?
+      description: Give one example a reviewer could use to check the behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried?
+      description: Note any workarounds and their limitations.
+  - type: textarea
+    id: impact
+    attributes:
+      label: Data, access and cost
+      description: Would this change send code elsewhere, save reports, require a download or incur provider charges? Mention any constraints you know about.

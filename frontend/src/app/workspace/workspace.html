@@ -1,0 +1,146 @@
+<section class="wrap work-page">
+  <header class="page-head">
+    <div>
+      <h1>{{ s.t('Workspace', 'Area di lavoro') }}</h1>
+      <p>
+        @switch (s.mode()) {
+          @case ('demo') {
+            {{ s.t('Demo · Explore read-only samples and prewritten reports.',
+                   'Demo · Esplora esempi in sola lettura e report già pronti.') }}
+          }
+          @case ('browser') {
+            {{ s.t('Analyze your code on this device with WebGPU.',
+                   'Analizza il codice su questo dispositivo con WebGPU.') }}
+          }
+          @case ('local') {
+            {{ s.t('Your local server connects to the selected provider.',
+                   'Il server locale si collega al fornitore selezionato.') }}
+          }
+        }
+      </p>
+    </div>
+    <cs-mode-switch />
+  </header>
+
+  @if (s.error()) {
+    <div class="notice" role="alert">
+      <cs-icon name="circle-alert" [size]="17" /> {{ s.error() }}
+    </div>
+  }
+
+  <div class="workspace-grid">
+    <div class="input-column">
+      <section class="panel source-panel">
+        <header class="source-heading">
+          <h2 class="section-title">
+            <cs-icon name="code-xml" [size]="19" /> {{ s.t('Source code', 'Codice sorgente') }}
+          </h2>
+          @if (demo()) {
+            <select class="control sample" #sample data-testid="sample" [disabled]="s.busy()"
+                    [attr.aria-label]="s.t('Code sample', 'Esempio di codice')" (change)="shown.set(null); s.selectSample(sample.value)">
+              @for (item of s.samples; track item.id) {
+                <option [value]="item.id" [selected]="item.id === s.sampleId()">{{ item.name }}</option>
+              }
+            </select>
+          } @else {
+            <input #language class="control language" data-testid="language" [value]="s.language()"
+                   [disabled]="s.busy()" required maxlength="40" autocomplete="off" spellcheck="false"
+                   [attr.aria-label]="s.t('Programming language', 'Linguaggio di programmazione')"
+                   [placeholder]="s.t('Language', 'Linguaggio')" (input)="s.language.set(language.value)" />
+          }
+        </header>
+        <cs-editor (run)="run()" />
+        <div class="commands">
+          <label class="field">
+            {{ s.t('Task', 'Attività') }}
+            <select class="control" data-testid="task" #action [disabled]="s.busy() || demo()"
+                    [title]="demo() ? s.t('Set by the sample', 'Definita dall’esempio') : ''"
+                    (change)="selectTask(action.value)">
+              @for (item of tasks; track item) {
+                <option [value]="item" [selected]="item === s.task()">{{ taskName(s, item) }}</option>
+              }
+            </select>
+          </label>
+          @if (s.busy()) {
+            <button type="button" class="button cancel" data-testid="cancel" (click)="s.cancel()">
+              <cs-icon name="square" [size]="15" /> {{ s.t('Cancel', 'Annulla') }}
+            </button>
+          } @else {
+            <button type="button" class="button primary run" data-testid="run" [disabled]="!canRun()"
+                    aria-keyshortcuts="Control+Enter Meta+Enter" (click)="run()">
+              <cs-icon name="play" [size]="16" />
+              {{ demo() ? s.t('Run demo', 'Avvia demo') : s.t('Run analysis', 'Avvia analisi') }}
+              <kbd aria-hidden="true">Ctrl ↵</kbd>
+            </button>
+          }
+        </div>
+        @if (s.mode() === 'local' && ready()) {
+          <div class="destination">
+            <span class="endpoint">
+              <cs-icon name="server" [size]="15" />
+              {{ s.t('Sends code via the local server to', 'Invia il codice tramite il server locale a') }}
+              {{ provider() }} · {{ s.model() }}
+            </span>
+            @if (s.cloud()) {
+              {{ s.t('Your provider may charge your account.', 'Il fornitore potrebbe addebitare costi sul tuo account.') }}
+            }
+            @if (s.historyEnabled()) {
+              {{ s.t('Local history is on. Reports may contain code excerpts.',
+                     'Cronologia locale attiva. I report possono contenere parti del codice.') }}
+            }
+          </div>
+        }
+      </section>
+      <div class="links">
+        @if (!s.local()) {
+          <a class="text-link" routerLink="/setup">
+            <cs-icon name="server" [size]="16" /> {{ s.t('Local setup', 'Installazione locale') }}
+          </a>
+        } @else {
+          <a class="text-link" routerLink="/settings">
+            <cs-icon name="settings" [size]="16" /> {{ s.t('Settings', 'Impostazioni') }}
+          </a>
+        }
+        <a class="text-link" routerLink="/reports">
+          {{ s.t('All reports', 'Tutti i report') }} <cs-icon name="arrow-right" [size]="15" />
+        </a>
+      </div>
+    </div>
+
+    <div class="output-column" #resultColumn [attr.aria-busy]="s.busy()">
+      @if (demo() && shown() === s.sampleId()) {
+        <div class="ready" role="status"><cs-icon name="circle-check" [size]="16"/>{{s.t('Sample report ready','Report di esempio pronto')}}</div>
+      }
+      @if (s.mode() === 'browser' && !ready()) {
+        <section class="panel prepare">
+          <h2 class="section-title">{{ s.t('Set up browser AI', 'Configura l’IA nel browser') }}</h2>
+          <cs-browser-options />
+        </section>
+      } @else if (s.mode() === 'local' && !ready()) {
+        <section class="panel empty">
+          <div class="mark"><cs-icon name="settings" [size]="24" /></div>
+          <h2 class="section-title">{{ s.t('Connect a model', 'Collega un modello') }}</h2>
+          <p class="hint">{{ s.t('Choose a provider and load its available models before running an analysis.',
+                                  'Scegli un fornitore e carica i modelli disponibili prima di avviare l’analisi.') }}</p>
+          <a class="button" routerLink="/settings">
+            {{ s.t('Open settings', 'Apri impostazioni') }} <cs-icon name="arrow-right" [size]="16" />
+          </a>
+        </section>
+      } @else if (s.busy()) {
+        <div class="panel empty" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <h2 class="section-title">{{ s.t('Analyzing code…', 'Analisi del codice in corso…') }}</h2>
+        </div>
+      } @else if (s.report(); as result) {
+        <cs-report [report]="result" />
+      } @else {
+        <section class="panel empty">
+          <div class="mark"><cs-icon name="file-text" [size]="24" /></div>
+          <h2 class="section-title">{{ s.t('Your report will appear here', 'Qui troverai il report') }}</h2>
+          <p class="hint">{{ s.t('Enter your code and language, choose a task and run the analysis.',
+                                 'Inserisci codice e linguaggio, scegli un’attività e avvia l’analisi.') }}</p>
+        </section>
+      }
+    </div>
+  </div>
+</section>

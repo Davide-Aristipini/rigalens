@@ -1,0 +1,101 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.panel {
+  --inset: clamp(18px, 2.3vw, 28px);
+  min-width: 0;
+  padding: var(--inset);
+}
+
+.section-title {
+  margin-bottom: 20px;
+}
+
+.options {
+  padding-block: 24px;
+}
+
+.notice {
+  margin: 20px 0 0;
+}
+
+.open {
+  margin-top: 20px;
+}
+
+.setup {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 23px;
+}
+
+.setup > cs-icon {
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+h3 {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 630;
+}
+
+.text-link {
+  margin-top: 12px;
+}
+
+aside {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+fieldset {
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+  border: none;
+}
+
+fieldset + fieldset {
+  margin-top: 18px;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 9px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.choices .button {
+  min-width: 0;
+  padding-inline: 8px;
+}
+
+.choices [aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--tint);
+}
+
+@media (max-width: 920px) {
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  aside { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+
+@media (max-width: 680px) {
+  aside { grid-template-columns: minmax(0, 1fr); }
+}

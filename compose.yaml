@@ -1,0 +1,39 @@
+name: codesentry-ai
+
+services:
+  frontend:
+    extends:
+      file: compose.static.yaml
+      service: frontend
+    build:
+      target: local
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    build:
+      context: ./backend
+    # Only nginx publishes a port. Use the bridge gateway for host model servers.
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    environment:
+      HISTORY_ENABLED: "${HISTORY_ENABLED:-false}"
+      HISTORY_PATH: "${HISTORY_PATH:-/data/history.json}"
+      REQUEST_TIMEOUT_SECONDS: "${REQUEST_TIMEOUT_SECONDS:-60}"
+      OLLAMA_URL: "${OLLAMA_URL:-http://host.docker.internal:11434}"
+      LMSTUDIO_URL: "${LMSTUDIO_URL:-http://host.docker.internal:1234}"
+      COMPATIBLE_URL: "${COMPATIBLE_URL:-http://host.docker.internal:8001}"
+    volumes:
+      - history:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    logging:
+      driver: none
+
+volumes:
+  history:

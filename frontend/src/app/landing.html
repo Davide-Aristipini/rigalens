@@ -1,0 +1,106 @@
+<div class="page">
+  <div class="scene" aria-hidden="true">
+    @for (side of ['west','east']; track side) {
+      <svg [class]="side" viewBox="0 0 640 520" preserveAspectRatio="none">
+        @for (line of ribbons; track $index) { <path [attr.d]="line" /> }
+      </svg>
+    }
+  </div>
+  <section class="intro wrap">
+    <div class="availability"><i></i>{{s.t('No sign-up or API key required','Senza registrazione né chiave API')}}</div>
+    <h1>{{s.t('Smarter code reviews.', 'Revisioni più intelligenti.')}}<br>
+      <em>{{s.t('Safer software.', 'Software più sicuro.')}}</em>
+    </h1>
+    <p>{{s.t('Explore AI code reviews, compare suggested changes, and run models privately on your own device.',
+      'Esplora le revisioni AI, confronta le modifiche suggerite ed esegui modelli in privato sul tuo dispositivo.')}}</p>
+    <div class="actions">
+      <a class="button primary" routerLink="/workspace" (click)="open('demo')">
+        {{s.t('Try the sandbox','Prova la sandbox')}} <cs-icon name="arrow-right" [size]="18" />
+      </a>
+      <a class="button" routerLink="/reports" (click)="open('demo')">
+        <cs-icon name="file-text" [size]="17" /> {{s.t('View sample report','Report di esempio')}}
+      </a>
+    </div>
+  </section>
+
+  <section class="preview" [attr.aria-label]="s.t('Interactive review example','Esempio interattivo di revisione')">
+    <div class="panel">
+      <div class="source">
+        <div class="toolbar">
+          <label class="picker">
+            <b [class]="'lang lang-'+selected()">{{short[selected()]}}</b>
+            <span>{{sample().name}}</span><cs-icon name="chevron-down" [size]="15"/>
+            <select #file [attr.aria-label]="s.t('Example file', 'File di esempio')" [value]="selected()" (change)="choose(+file.value)">
+              @for (f of samples; track f.id) { <option [value]="$index">{{f.name}}</option> }
+            </select>
+          </label>
+          <span class="sub">{{sample().language}}</span>
+        </div>
+        <div class="code" tabindex="0" role="region" [attr.aria-label]="s.t('Code sample', 'Codice di esempio')">
+          @for (tokens of code(); track $index) {
+            <div class="row" [class.hl]="$index+1===line()"><span class="num" aria-hidden="true">{{$index+1}}</span><code>@for (token of tokens; track $index) {<span [class]="token.style">{{token.text}}</span>}</code></div>
+          }
+        </div>
+      </div>
+      <div class="findings">
+        <div class="toolbar">
+          <div class="review-heading"><cs-icon name="sparkles" [size]="18"/>{{s.t('AI review','Revisione AI')}}<span class="count">{{report().suggestions.length}}</span></div>
+          <span class="demo">{{s.t('Precomputed demo','Demo precalcolata')}}</span>
+        </div>
+        <div class="result" aria-live="polite">
+          @let first = report().suggestions[issue()];
+          <div class="flag" [class.idea]="issue() === 1"><cs-icon [name]="issue() === 1 ? 'lightbulb' : 'triangle-alert'" [size]="18" /></div>
+          <div class="content">
+            <span class="loc">{{s.t('Line','Riga')}} {{line()}}</span>
+            <h2>{{first.title}}</h2>
+            @if (changed()) {
+              <pre class="minus">− {{first.before.trim()}}</pre>
+              <pre class="add">+ {{first.after.trim()}}</pre>
+            } @else {
+              <p>{{first.detail}}</p>
+            }
+            <button type="button" class="link" (click)="changed.set(!changed())" [attr.aria-expanded]="changed()">
+              <cs-icon [name]="changed() ? 'arrow-left' : 'git-compare-arrows'" [size]="16"/>
+              {{changed() ? s.t('Back to review','Torna alla revisione') : s.t('Show suggested change','Mostra modifica suggerita')}}
+            </button>
+          </div>
+        </div>
+        @if (report().suggestions.length > 1) {
+          <button type="button" class="alternate" (click)="nextIssue()">
+            <span class="flag" [class.idea]="issue() === 0"><cs-icon [name]="issue() === 0 ? 'lightbulb' : 'triangle-alert'" [size]="18"/></span>
+            {{report().suggestions[1-issue()].title}}<cs-icon name="chevron-right" [size]="17"/>
+          </button>
+        }
+      </div>
+      <div class="foot">
+        <span><cs-icon name="circle-check" [size]="16" />{{s.t('Review complete','Revisione completata')}}</span>
+        <a class="link" routerLink="/workspace" (click)="open('demo')">{{s.t('Open in workspace','Apri nell’area di lavoro')}}<cs-icon name="arrow-up-right" [size]="16"/></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="modes wrap">
+    <h2>{{s.t('Choose where your review runs','Scegli dove eseguire la revisione')}}</h2>
+    <div class="options">
+      <a routerLink="/workspace" (click)="open('demo')">
+        <cs-icon name="code-xml" [size]="23"/>
+        <h3>Demo <cs-icon name="arrow-up-right" [size]="17"/></h3>
+        <p>{{s.t('Explore three built-in examples, compare reports and export your review. Everything works offline after the page loads.',
+          'Esplora tre esempi, confronta i report ed esporta la revisione. Dopo il caricamento funziona anche offline.')}}</p>
+      </a>
+      <a routerLink="/workspace" (click)="open('browser')">
+        <cs-icon name="cpu" [size]="23"/>
+        <h3>Browser AI <cs-icon name="arrow-up-right" [size]="17"/></h3>
+        <p>{{s.t('Run a small model on a WebGPU device. Check compatibility before choosing whether to download the model.',
+          'Esegui un modello leggero con WebGPU. Verifica la compatibilità prima di decidere se scaricarlo.')}}</p>
+      </a>
+      <a routerLink="/setup">
+        <cs-icon name="server" [size]="23"/>
+        <h3>Self-hosted <cs-icon name="arrow-up-right" [size]="17"/></h3>
+        <p>{{s.t('Connect Ollama or LM Studio, or use your own provider account through a local Docker companion.',
+          'Collega Ollama o LM Studio, oppure usa il tuo account tramite il servizio Docker locale.')}}</p>
+      </a>
+    </div>
+  </section>
+  <footer class="wrap"><span>CodeSentry AI · v1.0.0-beta.1</span><a routerLink="/settings">{{s.t('Privacy & settings','Privacy e impostazioni')}}</a></footer>
+</div>

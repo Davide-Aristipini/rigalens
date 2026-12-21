@@ -1,0 +1,28 @@
+<div class="code" [style.--shift-x]="shiftX() + 'px'" [style.--shift-y]="shiftY() + 'px'">
+  <div class="rail" aria-hidden="true"><pre>{{ rows() }}</pre></div>
+  <div class="source" dir="ltr">
+    @if (demo()) {
+      <pre class="tokens" aria-hidden="true">@for (token of tokens(); track $index) {<span [class]="token.kind">{{ token.text }}</span>}</pre>
+    }
+    <textarea data-testid="editor" #editor [readOnly]="demo() || s.busy()" [class.demo]="demo()"
+              [value]="s.code()" [maxLength]="limit()" [attr.aria-label]="s.t('Source code', 'Codice sorgente')"
+              [placeholder]="s.t('Paste or type your code here…', 'Incolla o scrivi il codice qui…')"
+              wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+              (scroll)="scroll(editor)" (keydown)="shortcut($event)"
+              (input)="!demo() && !s.busy() && s.code.set(editor.value)"></textarea>
+  </div>
+</div>
+<div class="status">
+  @if (demo()) {
+    <span class="language">{{ s.language() }}</span>
+    <span><cs-icon name="lock" [size]="13" /> {{ s.t('Read-only', 'Sola lettura') }}</span>
+  } @else {
+    <span>{{ s.t('Characters', 'Caratteri') }}</span>
+  }
+  <span class="counter" [class.full]="s.code().length >= limit()">{{ count() }}</span>
+  @if (s.code()) { <cs-copy-code [text]="s.code()" /> }
+</div>
+@if (!demo() && s.code().length >= limit()) {
+  <p role="status">{{ s.t('Character limit reached. Check the end of your code before running.',
+                         'Limite di caratteri raggiunto. Controlla la fine del codice prima dell’analisi.') }}</p>
+}

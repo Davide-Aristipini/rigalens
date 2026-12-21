@@ -1,0 +1,60 @@
+name: Bug report
+description: Describe an unexpected result with a small, reproducible example.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities or leaked credentials, stop here and follow `SECURITY.md`.
+        Use a bundled sample or invented data. Omit keys, private code, personal details, request headers and raw logs.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did this happen?
+      options:
+        - Demo
+        - Browser AI
+        - Local installation with a local model server
+        - Local installation with a cloud provider
+        - Setup or build
+        - Multiple modes or unsure
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include the app version or revision, operating system and browser version, where relevant. Omit device names and private addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a fresh page or installation. Name the sample, task and provider type if relevant.
+      placeholder: |
+        1. Open the workspace in Demo.
+        2. Choose the second sample.
+        3. Export the report as JSON.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened instead?
+      description: Describe the visible result and how often it happens. Paraphrase any sensitive error text.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the title, report and attachments for sensitive information and removed it.
+          required: true

@@ -1,0 +1,38 @@
+# docker compose -f compose.dev.yaml up --build --watch
+# Refresh the browser after the frontend rebuild. Only nginx is published.
+name: codesentry-ai-dev
+
+services:
+  frontend:
+    extends:
+      file: compose.yaml
+      service: frontend
+    build:
+      args:
+        BUILD_CONFIGURATION: development
+    develop:
+      watch:
+        - action: rebuild
+          path: ./frontend/src
+        - action: rebuild
+          path: ./frontend/public
+        - action: rebuild
+          path: ./frontend/angular.json
+        - action: rebuild
+          path: ./deploy
+
+  backend:
+    extends:
+      file: compose.yaml
+      service: backend
+    command: ["--reload", "--reload-dir", "/app/app"]
+    volumes:
+      - type: bind
+        source: ./backend/app
+        target: /app/app
+        read_only: true
+        bind:
+          create_host_path: false
+
+volumes:
+  history:

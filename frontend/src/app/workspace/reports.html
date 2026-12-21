@@ -1,0 +1,124 @@
+<section class="wrap work-page">
+  <header class="page-head">
+    <div>
+      <h1>{{ s.t('Reports', 'Report') }}</h1>
+      <p>
+        @if (s.mode() === 'demo') {
+          {{ s.t('Demo · Browse and compare prewritten reports.',
+                 'Demo · Esplora e confronta i report di esempio.') }}
+        } @else if (s.mode() === 'local' && s.historyEnabled()) {
+          {{ s.t('History is enabled on the local server. Reports can include code excerpts.',
+                 'Cronologia attiva sul server locale. I report possono contenere parti del codice.') }}
+        } @else {
+          {{ s.t('Reports from this session. Export a copy before leaving.',
+                 'Report di questa sessione. Esporta una copia prima di uscire.') }}
+        }
+      </p>
+    </div>
+    <div class="actions">
+      @if (s.mode() !== 'demo' && s.reports().length) {
+        <button type="button" class="button erase" data-testid="clear-reports"
+                [disabled]="s.busy() || confirming()" (click)="confirming.set(true)">
+          <cs-icon name="trash-2" [size]="16" /> {{ s.t('Clear history', 'Cancella cronologia') }}
+        </button>
+      }
+      <button type="button" class="button" data-testid="compare" [attr.aria-pressed]="!!other()"
+              [disabled]="s.busy() || s.reports().length < 2 || !current()" (click)="toggleCompare()">
+        <cs-icon name="git-compare" [size]="17" />
+        {{ other() ? s.t('Close comparison', 'Chiudi confronto') : s.t('Compare', 'Confronta') }}
+      </button>
+    </div>
+  </header>
+
+  @if (confirming()) {
+    <div class="notice confirm" role="alert">
+      <div>
+        <strong>{{ s.t('Delete all reports?', 'Eliminare tutti i report?') }}</strong>
+        <p>
+          @if (s.mode() === 'local' && s.historyEnabled()) {
+            {{ s.t('This also clears history on the local server. This action cannot be undone.',
+                   'Verrà eliminata anche la cronologia sul server locale. L’operazione è irreversibile.') }}
+          } @else {
+            {{ s.t('This removes all session reports in the current mode. This action cannot be undone.',
+                   'Verranno eliminati tutti i report della modalità corrente. L’operazione è irreversibile.') }}
+          }
+        </p>
+      </div>
+      <div class="actions">
+        <button type="button" class="button" (click)="confirming.set(false)">{{ s.t('Cancel', 'Annulla') }}</button>
+        <button type="button" class="button erase" data-testid="confirm-clear"
+                [disabled]="s.busy()" (click)="clear()">{{ s.t('Delete all', 'Elimina tutto') }}</button>
+      </div>
+    </div>
+  }
+  @if (s.error()) {
+    <div class="notice" role="alert"><cs-icon name="circle-alert" [size]="17" /> {{ s.error() }}</div>
+  }
+
+  @if (other(); as second) {
+    @if (current(); as first) {
+      <div class="comparison">
+        @for (side of sides; track side) {
+          @let chosen = side === 'A' ? first : second;
+          <section class="column" [attr.aria-label]="'Report ' + side">
+            <label class="picker">
+              <span class="tag">{{ side }}</span>
+              <select #pick class="control" [attr.aria-label]="'Report ' + side" [attr.data-testid]="'compare-' + side"
+                      [disabled]="s.busy()" (change)="choose(pick.value, side)">
+                @for (item of s.reports(); track item.id; let i = $index) {
+                  <option [value]="item.id" [selected]="item.id === chosen.id">
+                    {{ i + 1 }} · {{ item.language }} · {{ taskName(s, item.task) }} · {{ reportDate(item.created_at, s.locale()) }}
+                  </option>
+                }
+              </select>
+            </label>
+            <cs-report [report]="chosen" />
+          </section>
+        }
+      </div>
+    }
+  } @else if (s.reports().length) {
+    <div class="browse">
+      <aside class="panel library">
+        <h2 class="section-title">
+          {{ s.t('All reports', 'Tutti i report') }} <span class="tag">{{ s.reports().length }}</span>
+        </h2>
+        <label class="search">
+          <cs-icon name="search" [size]="16" />
+          <input #filter class="control" type="search" data-testid="filter-reports" autocomplete="off"
+                 [placeholder]="s.t('Search reports', 'Cerca report')" [value]="query()"
+                 [attr.aria-label]="s.t('Search reports', 'Cerca report')" (input)="query.set(filter.value)" />
+        </label>
+        <div class="list">
+          @for (item of matching(); track item.id) {
+            <button type="button" class="row" data-testid="report-item"
+                    [attr.aria-current]="item.id === current()?.id ? 'true' : null"
+                    [disabled]="s.busy()" (click)="s.selectReport(item)">
+              <span class="title">{{ item.language }} <span>{{ taskName(s, item.task) }}</span></span>
+              <span class="excerpt">{{ item.summary }}</span>
+              <time [attr.datetime]="item.created_at">{{ reportDate(item.created_at, s.locale()) }}</time>
+            </button>
+          }
+        </div>
+      </aside>
+      @if (current(); as result) {
+        <cs-report [report]="result" />
+      } @else {
+        <div class="panel empty">
+          <h2 class="section-title">{{ s.t('No matching reports', 'Nessun report trovato') }}</h2>
+          <button type="button" class="button" (click)="query.set('')">{{ s.t('Clear search', 'Cancella ricerca') }}</button>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="panel empty">
+      <cs-icon name="file-text" [size]="28" />
+      <h2 class="section-title">{{ s.t('No reports yet', 'Nessun report per ora') }}</h2>
+      <p class="hint">{{ s.t('Run an analysis to create your first report.',
+                             'Avvia un’analisi per creare il primo report.') }}</p>
+      <a routerLink="/workspace" class="button primary">
+        {{ s.t('Open workspace', 'Apri area di lavoro') }} <cs-icon name="arrow-right" [size]="16" />
+      </a>
+    </div>
+  }
+</section>

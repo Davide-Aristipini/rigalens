@@ -1,0 +1,73 @@
+@let result = report();
+<section class="panel result" data-testid="report" [attr.aria-label]="s.t('Analysis report', 'Report di analisi')">
+  <header>
+    <h2 class="section-title">
+      <cs-icon name="file-text" [size]="18" /> {{ s.t('Report', 'Report') }}
+    </h2>
+    <div class="actions">
+      <button type="button" class="button" data-testid="export-json" [disabled]="s.busy()"
+              [attr.aria-label]="s.t('Export JSON', 'Esporta JSON')" (click)="s.export(result, 'json')">
+        <cs-icon name="braces" [size]="15" /> JSON
+      </button>
+      <button type="button" class="button" data-testid="export-pdf" [disabled]="s.busy()"
+              [attr.aria-label]="s.t('Export PDF', 'Esporta PDF')" (click)="s.export(result, 'pdf')">
+        <cs-icon name="download" [size]="15" /> PDF
+      </button>
+    </div>
+  </header>
+  <div class="overview">
+    <div class="metadata">
+      <span class="tag">{{ task() }}</span>
+      <span>{{ result.language }}</span>
+      @if (demo()) {
+        <span>Demo</span>
+      } @else {
+        <span>{{ provider() }}</span>
+        @if (result.model) { <span class="model">{{ result.model }}</span> }
+      }
+      <time [attr.datetime]="result.created_at">{{ date() }}</time>
+    </div>
+    <h3>{{ s.t('Summary', 'Sintesi') }}</h3>
+    <p>{{ result.summary }}</p>
+  </div>
+
+  <div class="changes">
+    <h3>{{ s.t('Suggestions', 'Suggerimenti') }} <span>{{ result.suggestions.length }}</span></h3>
+    @for (suggestion of result.suggestions; track suggestion; let n = $index) {
+      <details [open]="$first">
+        <summary>
+          <span class="index">{{ n + 1 }}</span>
+          <span>{{ suggestion.title }}</span>
+          <cs-icon name="chevron-down" [size]="17" />
+        </summary>
+        <div class="detail">
+          @if (suggestion.detail) { <p>{{ suggestion.detail }}</p> }
+          @if (suggestion.before || suggestion.after) {
+            <div class="snippets">
+              @if (suggestion.before) {
+                <div class="before">
+                  <div class="caption">
+                    <span><b aria-hidden="true">−</b> {{ s.t('Before', 'Prima') }}</span>
+                    <cs-copy-code [text]="suggestion.before" />
+                  </div>
+                  <pre dir="ltr"><code>{{ suggestion.before }}</code></pre>
+                </div>
+              }
+              @if (suggestion.after) {
+                <div class="after">
+                  <div class="caption">
+                    <span><b aria-hidden="true">+</b> {{ s.t('After', 'Dopo') }}</span>
+                    <cs-copy-code [text]="suggestion.after" />
+                  </div>
+                  <pre dir="ltr"><code>{{ suggestion.after }}</code></pre>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </details>
+    } @empty {
+      <p class="hint">{{ s.t('No suggestions in this report.', 'Nessun suggerimento in questo report.') }}</p>
+    }
+  </div>
+</section>

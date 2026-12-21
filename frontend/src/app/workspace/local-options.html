@@ -1,0 +1,94 @@
+@if (s.local() && s.mode() === 'local') {
+  @if (s.providers().length) {
+    <label class="field">
+      {{ s.t('Provider', 'Fornitore') }}
+      <select class="control" data-testid="provider" #provider [disabled]="s.busy()"
+              (change)="selectProvider(provider.value)">
+        @if (!selected()) { <option disabled selected>{{ s.t('Choose a provider', 'Scegli un fornitore') }}</option> }
+        @for (id of s.providers(); track id) {
+          <option [value]="id" [selected]="id === s.provider()">{{ providerName(id) }}</option>
+        }
+      </select>
+    </label>
+    @if (selected()) {
+      @if (s.cloud()) {
+        <div class="key-area">
+          <h3><cs-icon name="key-round" [size]="17" /> {{ s.t('Your API key', 'La tua chiave API') }}</h3>
+          <p class="hint" id="key-recipient">
+            {{ s.t('To list models or run a task, this browser sends your key to the local server via loopback. The server forwards it to',
+                   'Per elencare i modelli o avviare un’attività, il browser invia la chiave al server locale tramite loopback. Il server la inoltra a') }}
+            <strong>{{ providerName(s.provider()) }}</strong>.
+            {{ s.t('Analysis also sends your code to this provider. Charges may apply to your account.',
+                   'Per l’analisi anche il codice viene inviato al fornitore. Potrebbero esserci addebiti sul tuo account.') }}
+          </p>
+          @if (s.hasKey()) {
+            <div class="retained">
+              <span role="status"><cs-icon name="lock" [size]="15" />
+                {{ s.t('Key held in memory for up to 10 minutes.', 'Chiave in memoria per un massimo di 10 minuti.') }}
+              </span>
+              <button type="button" class="button" data-testid="forget-key" (click)="s.forgetKey()">
+                {{ s.t('Forget API Key', 'Dimentica chiave API') }}
+              </button>
+            </div>
+          } @else {
+            <div class="entry">
+              <input #keyInput type="password" class="control" data-testid="api-key" maxlength="512"
+                     [attr.aria-label]="s.t('Provider API key', 'Chiave API del fornitore')"
+                     aria-describedby="key-recipient key-instructions" [attr.aria-invalid]="emptyKey()"
+                     [disabled]="s.busy()" autocomplete="off" autocorrect="off" autocapitalize="off"
+                     spellcheck="false" [placeholder]="s.t('Paste API key', 'Incolla la chiave API')"
+                     (input)="onEntry()" (blur)="clearDraft()" (keydown.escape)="clearDraft()"
+                     (keydown.enter)="$event.preventDefault(); useKey(keyInput)" />
+              <button type="button" class="button" data-testid="use-key" [disabled]="s.busy()"
+                      (pointerdown)="$event.preventDefault()" (click)="useKey(keyInput)">
+                {{ s.t('Use for 10 min', 'Usa per 10 min') }}
+              </button>
+            </div>
+            @if (emptyKey()) {
+              <p class="invalid" role="alert">{{ s.t('Enter a key first.', 'Inserisci prima una chiave.') }}</p>
+            }
+            <p class="hint" id="key-instructions">
+              {{ s.t('Press Enter to keep the key in memory for 10 minutes. Leaving this field clears unsubmitted text.',
+                     'Premi Invio per tenere la chiave in memoria per 10 minuti. Uscendo dal campo il testo non confermato viene cancellato.') }}
+            </p>
+          }
+        </div>
+      } @else {
+        <p class="hint">
+          {{ s.t('The local server sends your code to the configured endpoint for',
+                 'Il server locale invia il codice all’endpoint configurato per') }}
+          <strong>{{ providerName(s.provider()) }}</strong>.
+          {{ s.t('Verify that you trust this endpoint before running a task.',
+                 'Verifica che l’endpoint sia affidabile prima di avviare un’attività.') }}
+        </p>
+      }
+      <div class="models">
+        <label class="field">
+          {{ s.t('Model', 'Modello') }}
+          <select class="control" #model data-testid="model" (change)="s.model.set(model.value)"
+                  [disabled]="!canLoad() || !s.models().length">
+            <option value="" disabled [selected]="!s.model()">
+              {{ s.models().length ? s.t('Choose a model', 'Scegli un modello') : s.t('Load the list first', 'Carica prima l’elenco') }}
+            </option>
+            @for (name of s.models(); track name) {
+              <option [value]="name" [selected]="s.model() === name">{{ name }}</option>
+            }
+          </select>
+        </label>
+        @if (s.busy()) {
+          <button type="button" class="button" (click)="s.cancel()">
+            <cs-icon name="square" [size]="14" /> {{ s.t('Cancel', 'Annulla') }}
+          </button>
+        } @else {
+          <button type="button" class="button" data-testid="load-models" [disabled]="!canLoad()" (click)="s.loadModels()">
+            <cs-icon name="refresh-cw" [size]="15" />
+            {{ s.models().length ? s.t('Refresh', 'Aggiorna') : s.t('Load models', 'Carica modelli') }}
+          </button>
+        }
+      </div>
+    }
+  } @else {
+    <p class="hint">{{ s.t('No providers available. Check the local server configuration.',
+                         'Nessun fornitore disponibile. Controlla la configurazione del server locale.') }}</p>
+  }
+}

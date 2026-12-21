@@ -1,0 +1,107 @@
+<section class="wrap work-page" data-testid="settings">
+  <header class="page-head">
+    <div>
+      <h1>{{ s.t('Settings', 'Impostazioni') }}</h1>
+      <p>{{ s.t('Choose where to analyze your code and customize the interface.',
+                 'Scegli dove analizzare il codice e personalizza l’interfaccia.') }}</p>
+    </div>
+  </header>
+
+  <div class="columns">
+    <section class="panel analysis">
+      <h2 class="section-title">
+        <cs-icon name="cpu" [size]="19" /> {{ s.t('Analysis mode', 'Modalità di analisi') }}
+      </h2>
+      <cs-mode-switch />
+      <div class="options">
+        @switch (s.mode()) {
+          @case ('demo') {
+            <h3>{{ s.t('Explore with sample code', 'Esplora il codice di esempio') }}</h3>
+            <p class="hint">{{ s.t('Open a read-only sample to explore a prewritten report. Demo requires no key, model download or external provider.',
+                                   'Apri un esempio in sola lettura per esplorare un report già pronto. La demo non richiede chiavi, download di modelli o fornitori esterni.') }}</p>
+          }
+          @case ('browser') { <cs-browser-options /> }
+          @case ('local') {
+            @if (s.local()) { <cs-local-options /> }
+          }
+        }
+        @if (s.error()) {
+          <div class="notice" role="alert"><cs-icon name="circle-alert" [size]="17" /> {{ s.error() }}</div>
+        }
+        @if (ready()) {
+          <a class="button primary open" routerLink="/workspace">
+            {{ s.t('Open workspace', 'Apri area di lavoro') }} <cs-icon name="arrow-right" [size]="16" />
+          </a>
+        }
+      </div>
+      <div class="setup">
+        <cs-icon name="server" [size]="18" />
+        <div>
+          <h3>{{ s.t('Local installation', 'Installazione locale') }}</h3>
+          <p class="hint">
+            @if (s.local()) {
+              {{ s.t('Configure local endpoints and report history on the server.',
+                     'Configura gli endpoint locali e la cronologia dei report sul server.') }}
+            } @else {
+              {{ s.t('Run CodeSentry on your computer to connect local runtimes or cloud providers.',
+                     'Esegui CodeSentry sul tuo computer per collegare modelli locali o fornitori cloud.') }}
+            }
+          </p>
+          <a class="text-link" routerLink="/setup">
+            {{ s.t('Setup guide', 'Guida all’installazione') }} <cs-icon name="arrow-right" [size]="15" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <section class="panel">
+        <h2 class="section-title">
+          <cs-icon name="settings" [size]="18" /> {{ s.t('Preferences', 'Preferenze') }}
+        </h2>
+        <fieldset>
+          <legend>{{ s.t('Language', 'Lingua') }}</legend>
+          <div class="choices">
+            <button type="button" class="button" lang="en" [attr.aria-pressed]="s.locale() === 'en'"
+                    (click)="s.locale() !== 'en' && s.toggleLocale()">English</button>
+            <button type="button" class="button" lang="it" [attr.aria-pressed]="s.locale() === 'it'"
+                    (click)="s.locale() !== 'it' && s.toggleLocale()">Italiano</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>{{ s.t('Theme', 'Tema') }}</legend>
+          <div class="choices">
+            <button type="button" class="button" [attr.aria-pressed]="s.theme() === 'light'"
+                    (click)="s.theme() !== 'light' && s.toggleTheme()">
+              <cs-icon name="sun" [size]="16" /> {{ s.t('Light', 'Chiaro') }}
+            </button>
+            <button type="button" class="button" [attr.aria-pressed]="s.theme() === 'dark'"
+                    (click)="s.theme() !== 'dark' && s.toggleTheme()">
+              <cs-icon name="moon" [size]="16" /> {{ s.t('Dark', 'Scuro') }}
+            </button>
+          </div>
+        </fieldset>
+      </section>
+      <section class="panel">
+        <h2 class="section-title">
+          <cs-icon name="file-text" [size]="18" /> {{ s.t('Report history', 'Cronologia dei report') }}
+        </h2>
+        <p class="hint">
+          @if (s.mode() === 'demo') {
+            {{ s.t('Demo reports are prepared examples. Select two to compare suggestions.',
+                   'I report della demo sono esempi già pronti. Selezionane due per confrontare i suggerimenti.') }}
+          } @else if (s.mode() === 'local' && s.historyEnabled()) {
+            {{ s.t('History is enabled on the local server. Saved reports may include code excerpts.',
+                   'La cronologia è attiva sul server locale. I report salvati possono contenere parti del codice.') }}
+          } @else {
+            {{ s.t('Reports are kept for this session. Export a copy to keep your results.',
+                   'I report rimangono disponibili per questa sessione. Esporta una copia per conservare i risultati.') }}
+          }
+        </p>
+        <a class="text-link" routerLink="/reports">
+          {{ s.t('View reports', 'Vedi report') }} <cs-icon name="arrow-right" [size]="15" />
+        </a>
+      </section>
+    </aside>
+  </div>
+</section>
