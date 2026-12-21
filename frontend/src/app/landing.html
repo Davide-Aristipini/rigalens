@@ -21,6 +21,11 @@
         <cs-icon name="file-text" [size]="17" /> {{s.t('View sample report','Report di esempio')}}
       </a>
     </div>
+    @if (s.site) {
+      <a class="link guides" [href]="s.t('../guides/', '../it/guide/')">
+        <cs-icon name="arrow-left" [size]="16"/> {{s.t('Back to guides', 'Torna alle guide')}}
+      </a>
+    }
   </section>
 
   <section class="preview" [attr.aria-label]="s.t('Interactive review example','Esempio interattivo di revisione')">
@@ -102,5 +107,5 @@
       </a>
     </div>
   </section>
-  <footer class="wrap"><span>CodeSentry AI · v1.0.0-beta.1</span><a routerLink="/settings">{{s.t('Privacy & settings','Privacy e impostazioni')}}</a></footer>
+  <footer class="wrap"><span>RigaLens · v1.0.0-beta.1</span><a routerLink="/settings">{{s.t('Privacy & settings','Privacy e impostazioni')}}</a></footer>
 </div>

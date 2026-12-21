@@ -27,10 +27,10 @@ async def test_loopback_schema_has_streamed_inputs_and_no_secrets(local_http):
 
 @pytest.mark.asyncio
 async def test_structured_events_never_include_request_input(caplog, local_http, review_body):
-    caplog.set_level(logging.INFO, logger="codesentry.events")
+    caplog.set_level(logging.INFO, logger="rigalens.events")
     await local_http.post("/api/review", json=review_body)
     await local_http.get("/api/ignored-fixture")
-    events = [json.loads(r.getMessage()) for r in caplog.records if r.name == "codesentry.events"]
+    events = [json.loads(r.getMessage()) for r in caplog.records if r.name == "rigalens.events"]
     assert [r["status"] for r in events] == [200, 404]
     assert [r["action"] for r in events] == ["review", "unmatched"]
     for event in events:

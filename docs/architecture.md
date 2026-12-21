@@ -19,6 +19,8 @@ Local installation    v
 
 ## Deployment and frontend
 
+The [website](hosting.md) is a static documentation build. Its 26 English and Italian pages can be crawled independently of Angular. Links to the sandbox carry only a language, a built-in example ID or the Browser AI mode in the hash. User input and reports are never part of these links.
+
 The static build serves `local.json` with `{"local":false}` and has no API proxy. The local Compose UI serves `{"local":true}` at runtime. The frontend also checks for a loopback hostname before offering local mode or a key field. These checks guide the UI; the API enforces its own request rules.
 
 The Angular 22 application uses standalone components and hash routes. The landing page (`#/`) leads to a dashboard (`#/dashboard`), the editor (`#/workspace`), reports (`#/reports`), settings (`#/settings`) and setup instructions (`#/setup`). `Studio` coordinates signals for mode, editor state, model selection, in-flight work, reports, language and theme. Each mode has a separate in-memory `ReviewBook`. The dashboard computes counts only from the active book. The local companion is the only service that handles temporary keys.

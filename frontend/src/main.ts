@@ -1,5 +1,6 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter, withHashLocation, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, UrlSerializer, withHashLocation, withInMemoryScrolling } from '@angular/router';
+import { isReviewSite, SiteUrlSerializer } from './app/site';
 import { Shell } from './app/shell';
 import { Landing } from './app/landing';
 import { Setup } from './app/setup';
@@ -19,7 +20,8 @@ bootstrapApplication(Shell, {
       { path: 'setup', component: Setup },
       { path: '**', redirectTo: '' },
     ], withHashLocation(), withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
+    ...(isReviewSite() ? [{ provide: UrlSerializer, useValue: new SiteUrlSerializer() }] : []),
   ],
 }).catch(() => {
-  document.body.textContent = 'Could not open CodeSentry AI. Please reload this page.';
+  document.body.textContent = 'Could not open RigaLens. Please reload this page.';
 });

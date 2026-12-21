@@ -1,6 +1,6 @@
 # Roadmap
 
-These are proposed priorities for the development build. Publication is on hold. The list records open work and carries no release dates.
+These are priorities for the beta. The list records open work and carries no release dates.
 
 ## Review the main workflows
 
@@ -15,9 +15,9 @@ These are proposed priorities for the development build. Publication is on hold.
 - Repeat storage, export and deletion checks after each persistence change. Document residual copies a user needs to remove.
 - Review the secret checks against future frontend builds and updated container base images. Repeat the checks before distributing any artifact.
 
-## Before considering publication
+## Before a stable release
 
-- Resolve the branding conflict around the working title **CodeSentry AI**.
-- Complete the licensing review for project materials, dependencies and downloadable model assets.
+- Expand the bilingual guides based on recurring questions from users.
+- Review licensing and source distribution obligations again before distributing any native image or model artifact.
 - Confirm a private vulnerability reporting route and document the support scope.
 - Record reproducible test results, remaining limitations and deployment boundaries for the exact build under review.

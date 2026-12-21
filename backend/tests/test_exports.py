@@ -20,7 +20,7 @@ def _attachment(response, kind):
     assert response.status_code == 200
     assert response.headers["content-type"] == f"application/{kind}"
     assert int(response.headers["content-length"]) == len(response.content)
-    assert response.headers["content-disposition"] == f'attachment; filename="codesentry-report.{kind}"'
+    assert response.headers["content-disposition"] == f'attachment; filename="rigalens-report.{kind}"'
     assert response.headers["cache-control"] == "no-store"
     assert response.headers["x-content-type-options"] == "nosniff"
 
@@ -53,7 +53,7 @@ async def test_pdf_plain_text_not_markup(companion, browser, report_data):
     pages = _pages(data)
     assert len(pages) == 1
     for literal in (
-        b"CodeSentry AI", b"2026-01-03T12:34:56.789Z", b"Review", b"Python", b"ID: test-report-1",
+        b"RigaLens", b"2026-01-03T12:34:56.789Z", b"Review", b"Python", b"ID: test-report-1",
         b"ollama / dynamic/name:latest", b"Summary", b"1. Chiarezza", b"Rendi espliciti i tipi.",
         b'<img src="https://invalid.example/test">', b"<b>literal</b>", rb"\\U0001f50d",
         b"Before", b"return a + b", b"After", rb"call\(x\) \\ <tag> /end",

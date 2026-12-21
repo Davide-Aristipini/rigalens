@@ -1,6 +1,6 @@
 # Contributing
 
-CodeSentry AI is a working title pending resolution of a branding conflict. The project is in development. Keep work private and do not publish packages, images or deployments.
+RigaLens welcomes reproducible bug reports, improvements to the examples, translations and tested changes to the workspace. Contributions are covered by the [project license](LICENSE). Include only material you are entitled to contribute.
 
 Read the [code of conduct](CODE_OF_CONDUCT.md). For a suspected vulnerability or an exposed credential, follow the [security policy](SECURITY.md) before sharing any details.
 
@@ -47,6 +47,10 @@ npm run e2e
 The default browser suite covers three Chromium viewport sizes. For Firefox and WebKit as well, run `npx playwright install firefox webkit` and `npm run e2e:all`. Use `npm start` for UI development. For local API integration, use the loopback Compose UI. The static development UI alone does not enable provider keys.
 
 For UI changes, check keyboard navigation, narrow screens, both themes, and English and Italian text. Verify that cancelling a request leaves the workspace usable. Keep the read-only examples available without downloading a model.
+
+### Website
+
+The documentation site is built from `frontend/site/`. Each content change needs English and Italian versions. Run `npm run site:build`, `npm run site:test` and `npm run site:preview` from `frontend/`. The preview uses [a project subpath](http://127.0.0.1:4180/rigalens/). See [hosting and SEO](docs/hosting.md) for release checks. Keep deployment separate from pull requests.
 
 ### Containers and repository checks
 

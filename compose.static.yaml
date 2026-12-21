@@ -1,4 +1,4 @@
-name: codesentry-ai-static
+name: rigalens-static
 
 services:
   frontend:

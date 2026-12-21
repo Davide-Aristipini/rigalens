@@ -1,0 +1,119 @@
+name: Publish public site
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the audited site to GitHub Pages
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+jobs:
+  build:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.event.repository.visibility == 'public' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/main' &&
+      vars.PUBLIC_SITE_APPROVED == 'true' &&
+      inputs.publish == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: read
+    env:
+      NG_CLI_ANALYTICS: "false"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Read existing Pages metadata
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        with:
+          enablement: "false"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install verified Gitleaks CLI
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 120 --output gitleaks.tar.gz \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz' | sha256sum --check --status
+          mkdir scanner
+          tar -xzf gitleaks.tar.gz -C scanner gitleaks
+          echo "$RUNNER_TEMP/scanner" >> "$GITHUB_PATH"
+      - name: Scan the index and all reachable Git objects
+        run: python -E -S -B tools/scan_staged.py --history
+      - name: Test and build the browser app
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+          npm run build
+      - name: Generate and audit the public site
+        working-directory: frontend
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          site_url="$(node <<'NODE'
+          const url = new URL(process.env.PAGES_BASE_URL);
+          if (url.protocol !== 'https:' || url.username || url.password ||
+              url.port || url.href.includes('?') || url.href.includes('#')) {
+            throw new Error('Expected an HTTPS Pages URL without credentials, port, query or fragment');
+          }
+          url.pathname = url.pathname.replace(/\/+$/, '') + '/';
+          console.log(url.href);
+          NODE
+          )"
+          node site/build.mjs --public --url "$site_url"
+          node site/audit.mjs --public --url "$site_url"
+          ./node_modules/.bin/playwright install --with-deps chromium
+          node site/test.mjs --public --url "$site_url"
+      - name: Scan the public output
+        run: python -E -s -B tools/scan_build.py --dist frontend/dist/site-public
+      - name: Upload only the audited site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: frontend/dist/site-public/
+
+  deploy:
+    needs: build
+    if: >-
+      needs.build.result == 'success' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.event.repository.visibility == 'public' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/main' &&
+      vars.PUBLIC_SITE_APPROVED == 'true' &&
+      inputs.publish == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

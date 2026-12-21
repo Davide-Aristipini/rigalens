@@ -1,0 +1,15 @@
+Apache TVM
+Copyright 2019-2023 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+
+XGrammar
+
+Copyright (c) 2024 by XGrammar Contributors
+
+OpenAI Node
+Copyright 2024 OpenAI
+
+WebLLM uses portions of the OpenAI Node library licensed under the Apache
+License, Version 2.0. The Apache license text is included below.

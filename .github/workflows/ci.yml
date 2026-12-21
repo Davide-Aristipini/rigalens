@@ -48,6 +48,11 @@ jobs:
           npm run build
           ./node_modules/.bin/playwright install --with-deps chromium
           npm run e2e
+          node site/build.mjs
+          node site/audit.mjs
+          npm run site:test
+          node site/build.mjs --public --url https://davide-aristipini.github.io/rigalens/
+          node site/audit.mjs --public --url https://davide-aristipini.github.io/rigalens/
       - name: Build all local images
         run: |
           docker compose -f compose.yaml build
@@ -66,10 +71,11 @@ jobs:
           echo "$RUNNER_TEMP/scanner" >> "$GITHUB_PATH"
       - name: Scan the browser output and all image layers
         run: |
-          python -E -s -B tools/scan_build.py --dist frontend/dist/codesentry/browser \
-            --image codesentry-ai-backend --image codesentry-ai-frontend \
-            --image codesentry-ai-static-frontend \
-            --image codesentry-ai-dev-backend --image codesentry-ai-dev-frontend
+          python -E -s -B tools/scan_build.py --dist frontend/dist/site-public
+          python -E -s -B tools/scan_build.py --dist frontend/dist/rigalens/browser \
+            --image rigalens-backend --image rigalens-frontend \
+            --image rigalens-static-frontend \
+            --image rigalens-dev-backend --image rigalens-dev-frontend
       - name: Test loopback services and browser policy
         run: |
           set -euo pipefail

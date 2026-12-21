@@ -1,5 +1,6 @@
 {
-  "name": "codesentry-web",
+  "name": "rigalens-web",
+  "type": "module",
   "version": "1.0.0-beta.1",
   "private": true,
   "engines": { "node": "^22.22.3 || ^24.15.0 || >=26.0.0" },
@@ -7,6 +8,9 @@
     "start": "ng serve",
     "build": "ng build",
     "postbuild": "node src/notices.mjs",
+    "site:build": "npm run build && node site/build.mjs && node site/audit.mjs",
+    "site:preview": "node site/serve.mjs",
+    "site:test": "node site/test.mjs",
     "test": "ng test --watch=false",
     "e2e": "playwright test --project=desktop --project=tablet --project=mobile",
     "e2e:all": "playwright test"

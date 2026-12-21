@@ -57,7 +57,7 @@ def register_routes(api: FastAPI, service: ReviewService) -> None:
         report = await read_json(request, Report, timeout)
         return Response(
             report.model_dump_json(indent=2), media_type="application/json",
-            headers={"Content-Disposition": 'attachment; filename="codesentry-report.json"'},
+            headers={"Content-Disposition": 'attachment; filename="rigalens-report.json"'},
         )
 
     @api.post("/api/export/pdf")
@@ -69,5 +69,5 @@ def register_routes(api: FastAPI, service: ReviewService) -> None:
             raise Failure(413) from None
         return Response(
             data, media_type="application/pdf",
-            headers={"Content-Disposition": 'attachment; filename="codesentry-report.pdf"'},
+            headers={"Content-Disposition": 'attachment; filename="rigalens-report.pdf"'},
         )

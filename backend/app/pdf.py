@@ -55,8 +55,8 @@ def _lines(text: str, font: str, size: int, width: float) -> Iterator[str]:
 def render_pdf(report: Report) -> bytes:
     output = BytesIO()
     pdf = Canvas(output, pagesize=A4, pageCompression=1)
-    pdf.setTitle("CodeSentry AI report")
-    pdf.setAuthor("CodeSentry AI")
+    pdf.setTitle("RigaLens report")
+    pdf.setAuthor("RigaLens")
     y = 0
 
     def page() -> None:
@@ -67,7 +67,7 @@ def render_pdf(report: Report) -> bytes:
             pdf.showPage()
         pdf.setFillColor(_BLUE)
         pdf.setFont("Helvetica-Bold", 14)
-        pdf.drawString(_MARGIN, _HEIGHT - 48, "CodeSentry AI")
+        pdf.drawString(_MARGIN, _HEIGHT - 48, "RigaLens")
         pdf.setFillColor(_MUTED)
         pdf.setFont("Helvetica", 9)
         pdf.drawRightString(_WIDTH - _MARGIN, _HEIGHT - 48, report.created_at)

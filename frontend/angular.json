@@ -3,7 +3,7 @@
   "version": 1,
   "cli": { "analytics": false },
   "projects": {
-    "codesentry": {
+    "rigalens": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
@@ -12,7 +12,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/codesentry",
+            "outputPath": "dist/rigalens",
             "browser": "src/main.ts",
             "index": "src/index.html",
             "tsConfig": "tsconfig.app.json",
@@ -39,8 +39,8 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
-            "development": { "buildTarget": "codesentry:build:development" },
-            "production": { "buildTarget": "codesentry:build:production" }
+            "development": { "buildTarget": "rigalens:build:development" },
+            "production": { "buildTarget": "rigalens:build:production" }
           },
           "defaultConfiguration": "development"
         },

@@ -4,12 +4,15 @@ import { Companion } from './companion';
 import { demoReport, samples } from './demo';
 import { download } from './export';
 import { ReviewBook } from './review-book';
+import { isReviewSite, siteEntry } from './site';
 import { codeLimit, type Locale, type Mode, type Report, type Task } from './types';
 export type { Locale, Mode, Report, Sample, Suggestion, Task } from './types';
 
 @Injectable({ providedIn: 'root' })
 export class Studio {
-  readonly locale = signal<Locale>('en');
+  readonly site = isReviewSite();
+  private readonly entry = this.site ? siteEntry(location.hash.slice(1)) : null;
+  readonly locale = signal<Locale>(this.entry?.lang ?? 'en');
   readonly theme = signal<'light' | 'dark'>('light');
   readonly t = (en: string, it: string) => this.locale() === 'it' ? it : en;
   readonly gpu = new BrowserAI(this.t);
@@ -58,7 +61,13 @@ export class Studio {
       this.forgetKey();
       this.gpu.cancel();
     });
-    void this.initialize();
+    if (this.entry) {
+      document.documentElement.lang = this.locale();
+      if (this.entry.sample) this.selectSample(this.entry.sample);
+      if (this.entry.mode) this.setMode(this.entry.mode);
+    } else {
+      void this.initialize();
+    }
   }
 
   private async initialize() {

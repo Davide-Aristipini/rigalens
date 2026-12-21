@@ -14,14 +14,14 @@ COMPOSE = ["docker", "compose", "-p", PROJECT, "-f", "compose.yaml", "-f", "-"]
 OVERLAY = b"""
 services:
   backend:
-    image: codesentry-ai-backend
+    image: rigalens-backend
     environment:
       OLLAMA_URL: http://127.0.0.1:18181
       HISTORY_ENABLED: "true"
       HISTORY_PATH: /data/history.json
       REQUEST_TIMEOUT_SECONDS: "10"
   frontend:
-    image: codesentry-ai-frontend
+    image: rigalens-frontend
 """
 
 # This test server is injected through stdin into the temporary backend only.

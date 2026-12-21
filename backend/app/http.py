@@ -18,7 +18,7 @@ from .schemas import ModelsRequest, Payload, Report, ReviewRequest
 _HOST = re.compile(r"(?:localhost|127\.0\.0\.1|\[::1\])(?::([1-9][0-9]{0,4}))?", re.ASCII | re.I)
 _JSON = re.compile(r'application/json(?:[ \t]*;[ \t]*charset=(?:utf-8|"utf-8"))?', re.ASCII | re.I)
 _KEY_PATHS = ("/api/models", "/api/review")
-_EVENTS = logging.getLogger("codesentry.events")
+_EVENTS = logging.getLogger("rigalens.events")
 _ACTIONS = frozenset({
     "health", "config", "models", "review", "list_history", "clear_history",
     "export_json", "export_pdf", "openapi",

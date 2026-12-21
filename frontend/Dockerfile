@@ -25,7 +25,7 @@ COPY --from=server /usr/share/licenses/nginx/ /usr/share/licenses/nginx/
 COPY --from=server /bin/busybox /bin/busybox
 COPY --from=server /etc/nginx/mime.types /etc/nginx/mime.types
 COPY deploy/nginx.conf /etc/nginx/nginx.conf
-COPY --from=build /app/dist/codesentry/browser/ /srv/codesentry/
+COPY --from=build /app/dist/rigalens/browser/ /srv/rigalens/
 USER 101:101
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=4s --start-period=5s --retries=3 \

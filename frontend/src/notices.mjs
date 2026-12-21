@@ -22,4 +22,5 @@ for (const [path, meta] of Object.entries(lock.packages)) {
   }
 }
 const notices = Array.from(texts, ([text, packages]) => `${packages.join('\n')}\n\n${text}`);
-await writeFile('dist/codesentry/browser/third-party-notices.txt', notices.join('\n\n----\n\n'));
+notices.unshift(await readFile('src/upstream-notices.txt', 'utf8'));
+await writeFile('dist/rigalens/browser/third-party-notices.txt', notices.join('\n\n----\n\n'));

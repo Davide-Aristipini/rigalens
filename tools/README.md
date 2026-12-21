@@ -29,7 +29,7 @@ For a completed browser build and already built images in a **local** Docker
 daemon, replace the example tags with the actual image names:
 
 ```sh
-python tools/scan_build.py --dist frontend/dist/codesentry/browser --image ui:local --image api:local
+python tools/scan_build.py --dist frontend/dist/rigalens/browser --image rigalens-frontend --image rigalens-backend
 ```
 
 `--dist` and `--image` can also run separately. Use a stable directory under

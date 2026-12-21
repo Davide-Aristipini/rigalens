@@ -1,6 +1,6 @@
 # Beta checklist
 
-Working version: `1.0.0-beta.1`. Keep private while the release gates below are open.
+Working version: `1.0.0-beta.1`. Source and project pages are maintained separately from release tags.
 
 ## Implemented and checked locally
 
@@ -11,11 +11,14 @@ Working version: `1.0.0-beta.1`. Keep private while the release gates below are 
 - [x] Build local, development and static variants; run health and policy probes and a disposable history integration test.
 - [x] Check browser artifacts, saved image layers, third-party notices and distribution constraints.
 - [x] Capture the interface with synthetic content and document installation, privacy, development and provider setup.
+- [x] Build the RigaLens website with localized URLs, installation, usage, tutorials, worked examples and a privacy guide.
+- [x] Verify all 26 content pages, sitemap and language pairs, static sandbox isolation and navigation with JavaScript disabled.
+- [x] Document the [source license and third-party notices](docs/licensing.md).
 
 ## Before any release
 
-- [ ] Resolve the [name conflict and distribution rights](docs/licensing.md). Obtain approval for a source license and any third-party notices.
+- [ ] Recheck distribution rights if bundling images, binaries or trained models.
 - [ ] With explicit consent, evaluate WebLLM inference, GPU memory pressure, interrupted transfers and cache reuse on supported devices.
 - [ ] Validate provider compatibility on target installations. Existing automated tests use simulated responses. Do not put keys in CI.
-- [ ] Confirm the private security reporting route. Review Actions settings and cost limits before enabling the workflows.
-- [ ] Run the full release checks on the final revision. Confirm visibility, release and static hosting separately. No public deployment is configured.
+- [ ] Review the security reporting process and any changes to Actions permissions.
+- [ ] Run the full release checks on the final revision and obtain separate approval for a release.

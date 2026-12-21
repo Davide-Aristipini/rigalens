@@ -10,13 +10,19 @@ import { Studio } from './studio';
     <button class="skip" (click)="main.focus()">{{s.t('Skip to content','Vai al contenuto')}}</button>
     <header>
       <div class="wrap bar">
-        <a class="brand" routerLink="/">
-          <img width="31" height="34" src="mark.svg" alt="">CodeSentry<span>&nbsp;AI</span>
-        </a>
+        @if (s.site) {
+          <a class="brand" [href]="s.t('../', '../it/')">
+            <img width="31" height="34" src="mark.svg" alt="">Riga<span>Lens</span>
+          </a>
+        } @else {
+          <a class="brand" routerLink="/">
+            <img width="31" height="34" src="mark.svg" alt="">Riga<span>Lens</span>
+          </a>
+        }
         <nav [attr.aria-label]="s.t('Main','Principale')">
           @for (link of links; track link.path) {
             <a [routerLink]="link.path" routerLinkActive="current" ariaCurrentWhenActive="page"
-              [routerLinkActiveOptions]="{exact:true}">
+              [routerLinkActiveOptions]="activeMatch">
               @if (link.path === '/settings') { <cs-icon name="settings" [size]="17"/> }
               <span [class.pref]="link.path === '/settings'">{{s.t(link.en, link.it)}}</span>
             </a>
@@ -73,6 +79,9 @@ import { Studio } from './studio';
 })
 export class Shell {
   readonly s = inject(Studio);
+  readonly activeMatch = this.s.site
+    ? { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' } as const
+    : { exact: true };
   readonly links = [
     { path: '/', en: 'Overview', it: 'Panoramica' },
     { path: '/dashboard', en: 'Dashboard', it: 'Dashboard' },

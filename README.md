@@ -2,21 +2,32 @@
   <img src="frontend/public/mark.svg" width="64" alt="">
 </p>
 
-<h1 align="center">CodeSentry AI</h1>
+<h1 align="center">RigaLens</h1>
 <p align="center"><strong>Smarter code reviews. Safer software.</strong></p>
 
-Explore a code review line by line, compare proposed changes and export a report. Start with a built-in example, run a small language model in the browser or connect a local FastAPI companion to your preferred provider.
+<p align="center">
+  <a href="https://davide-aristipini.github.io/rigalens/">Website</a> ·
+  <a href="https://davide-aristipini.github.io/rigalens/app/#/workspace?lang=en">Try the sandbox</a> ·
+  <a href="https://davide-aristipini.github.io/rigalens/guides/">Guides</a> ·
+  <a href="https://davide-aristipini.github.io/rigalens/examples/">Examples</a> ·
+  <a href="docs/guida.it.md">Guida in italiano</a>
+</p>
 
-**Private beta · 1.0.0-beta.1.** The working name is under review. No public release, hosted service or redistribution license has been approved.
+RigaLens is an open source AI code review workspace. Inspect a suggested change line by line, compare two reviews and export a report. Start with a built-in example, use WebLLM on your device or connect a local FastAPI companion to Ollama, LM Studio or a cloud provider.
+
+**Beta · 1.0.0-beta.1.** [Take the first review walkthrough](https://davide-aristipini.github.io/rigalens/guides/how-to-use-rigalens/) or [install with Docker](https://davide-aristipini.github.io/rigalens/guides/install-rigalens-docker/). The hosted demo uses synthetic examples and works without an account or API key.
 
 ![Overview with a TypeScript example and a prepared review](docs/images/overview.png)
 
 ## Quick start
 
-Install Docker Desktop or Docker Engine with Compose v2 or newer. From a checkout of this repository, run:
+Install Git and Docker Desktop or Docker Engine with Compose v2 or newer:
 
 ```sh
+git clone https://github.com/Davide-Aristipini/rigalens.git
+cd rigalens
 docker compose up -d
+docker compose ps
 ```
 
 Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** once the containers are healthy. Initial builds need network access for public packages and base images. No account, API key, model download or `.env` file is required to run the demo.
@@ -27,7 +38,7 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** once the containers are 
 
 The [dashboard](docs/images/dashboard.png) counts reviews, suggestions and languages in the current mode. Switch modes to separate prepared examples, on-device results and local reports. Switching modes replaces the editor contents with a safe sample; copy any work you need first.
 
-Stop with `docker compose down`. See [installation and troubleshooting](docs/installation.md) for static, development and local model setups, and the [hosting assessment](docs/hosting.md) for the public sandbox proposal.
+Stop with `docker compose down`. See [installation and troubleshooting](docs/installation.md) for static, development and local model setups, [the user guide](docs/usage.md) for the review workflow and [website deployment](docs/hosting.md) for the bilingual site.
 
 ![Recorded walkthrough of the local demo, sample selection and comparison](docs/images/walkthrough.gif)
 
@@ -87,8 +98,12 @@ Read [Privacy](PRIVACY.md) and [Security](SECURITY.md) before processing sensiti
 
 **How do I change settings?** Use the page controls for language, theme and review options. For server settings, use [.env.example](.env.example) as a reference. Never add keys to it.
 
-**Can I distribute this beta?** Redistribution is pending the [rights review](docs/licensing.md). Third-party licenses remain in effect.
+**Where can I see the code changes without using AI?** Read the [TypeScript checkout](https://davide-aristipini.github.io/rigalens/examples/typescript-cart-total-integer-cents/), [Python average](https://davide-aristipini.github.io/rigalens/examples/python-average-empty-list/) or [JavaScript leaderboard](https://davide-aristipini.github.io/rigalens/examples/javascript-sort-numbers-without-mutation/) walkthrough.
 
 ## Development and roadmap
 
 See [Contributing](CONTRIBUTING.md) for local tests, the [interface guide](docs/design.md) for reusable patterns, [Roadmap](ROADMAP.md) for planned work and [Changelog](CHANGELOG.md) for the current scope. Priorities include validating real-device inference, testing model interoperability and completing release checks. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+The original source is available under [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party licensing](docs/licensing.md) for attribution and the separate terms of external packages and optional models.

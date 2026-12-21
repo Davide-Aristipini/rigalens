@@ -17,7 +17,7 @@ from .settings import Settings
 def create_app(settings: Settings | None = None, client_factory: ClientFactory | None = None) -> FastAPI:
     cfg = settings if settings is not None else Settings.from_env()
     api = FastAPI(
-        title="CodeSentry AI local companion",
+        title="RigaLens local companion",
         description="Single-user loopback API. Do not send secrets in URLs or snippets.",
         version=__version__, docs_url=None, redoc_url=None, openapi_url="/api/openapi.json",
         redirect_slashes=False,

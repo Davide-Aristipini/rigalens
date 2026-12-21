@@ -41,7 +41,7 @@ async function load(dir, prefix = '') {
   }
 }
 
-await load(fileURLToPath(new URL('../dist/codesentry/browser/', import.meta.url)));
+await load(fileURLToPath(new URL('../dist/rigalens/browser/', import.meta.url)));
 if (!files.has('/index.html')) throw new Error('Missing index.html. Run npm run build first.');
 
 createServer((req, res) => {

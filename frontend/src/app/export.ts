@@ -3,8 +3,8 @@ import type { Report } from './types';
 
 export async function makePdf(report: Report): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
-  doc.setTitle('CodeSentry AI · ' + report.language);
-  doc.setProducer('CodeSentry AI');
+  doc.setTitle('RigaLens · ' + report.language);
+  doc.setProducer('RigaLens');
   const body = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const mono = await doc.embedFont(StandardFonts.Courier);
@@ -32,7 +32,7 @@ export async function makePdf(report: Report): Promise<Uint8Array> {
     }
     y -= 6;
   }
-  write('CodeSentry AI', bold, 21, rgb(0.15, 0.31, 0.88));
+  write('RigaLens', bold, 21, rgb(0.15, 0.31, 0.88));
   write(`${report.provider} / ${report.model} / ${report.language} / ${report.task}`, mono, 10);
   write(report.created_at, mono, 9);
   write(report.summary);

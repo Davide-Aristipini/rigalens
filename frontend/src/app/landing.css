@@ -17,6 +17,7 @@ em { font-style:normal; color:var(--accent) }
 .actions { display:flex; gap:12px; margin:28px auto 0; justify-content:center }
 .actions .button { font-size:15px; min-height:46px; gap:10px; padding:0 21px; border-radius:9px }
 .actions .primary { gap:16px }
+.guides { width:fit-content; margin:16px auto 0 }
 .preview { margin:clamp(40px,4.2vw,66px) auto 0; width:min(90%,1080px); padding:7px; background:color-mix(in srgb,var(--subtle) 76%, transparent); border:1px solid var(--line); box-shadow:0 20px 70px #274f9e10; border-radius:21px }
 .preview .panel { display:grid; grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); overflow:hidden; box-shadow:0 2px 6px #2739570b; border-radius:14px }
 .toolbar,.foot,.picker,.review-heading,.foot span,.link { display:flex; align-items:center; gap:9px }

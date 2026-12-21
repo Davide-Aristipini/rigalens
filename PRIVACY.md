@@ -2,6 +2,8 @@
 
 **The hosted demo does not store user content.** It serves a static application with read-only examples and an optional browser model. It has no review backend, provider key entry or server-side report history.
 
+GitHub Pages hosts the [website](https://davide-aristipini.github.io/rigalens/) and its sandbox. Its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies to ordinary web requests. The site has no tracking SDK or cookie banner because it sets no cookies or tracking identifiers of its own.
+
 Before entering code, check the selected mode. Remove credentials, personal information and any material you do not have permission to share with the recipient.
 
 ## Where your code goes

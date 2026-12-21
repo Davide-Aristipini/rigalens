@@ -2,7 +2,14 @@
 
 ## Local production build
 
-Use Docker Desktop with Linux containers or Docker Engine with a current Compose plugin. You need network access for public base images, npm packages and Python wheels during the initial build. No API credentials, GPU or model are needed for startup. Run commands from the repository root.
+Use Docker Desktop with Linux containers or Docker Engine with a current Compose plugin. You need network access for public base images, npm packages and Python wheels during the initial build. No API credentials, GPU or model are needed for startup. [Guida in italiano](guida.it.md).
+
+Clone once with Git, then run the remaining commands from the repository root:
+
+```sh
+git clone https://github.com/Davide-Aristipini/rigalens.git
+cd rigalens
+```
 
 ```sh
 docker compose up -d
@@ -11,7 +18,7 @@ docker compose ps
 
 Wait for both services to be healthy. Open [the local UI](http://127.0.0.1:8080), [health check](http://127.0.0.1:8080/api/health) or [OpenAPI document](http://127.0.0.1:8080/api/openapi.json). The UI uses a relative base and hash routes. The local API is proxied on the same origin. Static and development variants use the same port, so run one variant at a time.
 
-The default production build is intended for a **single user on a trusted host**. Only nginx binds a host port (`127.0.0.1:8080`); the backend is internal. Do not expose this service through a public proxy or share the Docker socket. Use the static variant for a public demo.
+The default production build is intended for a **single user on a trusted host**. Only nginx binds a host port (`127.0.0.1:8080`); the backend is internal. Do not expose this service through a public proxy or share the Docker socket. Use the static variant for a public demo. Continue with the [first review walkthrough](usage.md).
 
 After updating the checkout, rebuild with `docker compose up -d --build --wait`. Stop with `docker compose down`. The named history volume survives a normal shutdown.
 

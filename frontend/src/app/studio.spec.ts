@@ -40,8 +40,9 @@ describe('offline studio', () => {
   it('exports a readable paginated PDF without a server', async () => {
     const s = TestBed.inject(Studio);
     const report = { ...s.reports()[0], summary: 'Caffè ☕\n'.repeat(65) };
-    const pdf = await PDFDocument.load(await makePdf(report));
-    expect(pdf.getTitle()).toContain('CodeSentry');
+    const pdf = await PDFDocument.load(await makePdf(report), { updateMetadata: false });
+    expect(pdf.getTitle()).toBe(`RigaLens · ${report.language}`);
+    expect(pdf.getProducer()).toBe('RigaLens');
     expect(pdf.getPageCount()).toBeGreaterThan(1);
   });
 });

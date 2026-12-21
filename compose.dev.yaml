@@ -1,6 +1,6 @@
 # docker compose -f compose.dev.yaml up --build --watch
 # Refresh the browser after the frontend rebuild. Only nginx is published.
-name: codesentry-ai-dev
+name: rigalens-dev
 
 services:
   frontend:

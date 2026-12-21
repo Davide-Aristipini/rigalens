@@ -1,6 +1,6 @@
 # Interface guide
 
-The [mark](../frontend/public/mark.svg) is a shield built from three code strokes. It doubles as the favicon. The [social preview](images/social-preview.png) uses the same mark, typography and blue line motif at 1280 × 640. Both follow the provisional working identity.
+The [mark](../frontend/public/mark.svg) places code strokes inside a magnifying glass. It doubles as the favicon. The [English](images/social-preview.png) and [Italian](images/social-preview-it.png) social cards use the same mark, typography and blue line motif at 1280 × 640.
 
 ## UI building blocks
 

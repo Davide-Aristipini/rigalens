@@ -1,7 +1,8 @@
 import { signal } from '@angular/core';
+import { isReviewSite } from './site';
 import type { Report } from './types';
 
-const loopback = () => ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+const loopback = () => !isReviewSite() && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
   && ['http:', 'https:'].includes(location.protocol);
 const cloud = new Set(['openai', 'gemini', 'anthropic']);
 const known = new Set([...cloud, 'ollama', 'lmstudio', 'compatible']);
